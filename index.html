@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WFH Attendance</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <header>
+        <h2>WFH<span>ATTENDANCE</span></h2>
+        <span class="online">● ONLINE</span>
+    </header>
+
+    <section class="hero">
+        <h1>Smart Attendance System</h1>
+        <p>Absensi karyawan berbasis suara dan kamera</p>
+    </section>
+
+    <div class="card">
+
+        <h2>Absensi Karyawan</h2>
+        <p class="desc">Masukkan identitas karyawan Anda.</p>
+
+        <label>Nama Lengkap</label>
+        <input type="text" id="nama" placeholder="Nama karyawan">
+
+        <label>NIK Kantor</label>
+        <input type="text" id="nik" placeholder="Contoh: 123456789"
+               inputmode="numeric">
+
+        <div class="instruction">
+            <h3>Petunjuk Absensi</h3>
+            <p>1. Masukkan nama dan NIK.</p>
+            <p>2. Tekan tombol mulai absensi.</p>
+            <p>3. Izinkan akses mikrofon.</p>
+            <p>4. Ucapkan NIK satu per satu, lalu HADIR.</p>
+            <p>5. Kamera akan menyala setelah suara cocok.</p>
+
+            <div class="example">
+                "NIK satu dua tiga empat lima hadir"
+            </div>
+        </div>
+
+        <button id="mulai">MULAI ABSENSI</button>
+        <button id="batal" class="cancel" disabled>BATALKAN</button>
+
+        <div class="status-box">
+
+            <div>
+                <span id="micIcon">●</span>
+                <p>Mikrofon</p>
+                <small id="micText">Menunggu</small>
+            </div>
+
+            <div>
+                <span id="camIcon">●</span>
+                <p>Kamera</p>
+                <small id="camText">Menunggu</small>
+            </div>
+
+            <div>
+                <span id="voiceIcon">●</span>
+                <p>Verifikasi</p>
+                <small id="voiceText">Menunggu</small>
+            </div>
+
+        </div>
+
+        <div class="camera-area">
+            <h3>Kamera Karyawan</h3>
+
+            <video id="video" autoplay muted playsinline></video>
+
+            <canvas id="canvas" hidden></canvas>
+
+            <p id="hasilSuara">
+                Menunggu perintah suara...
+            </p>
+
+            <button id="foto" disabled>AMBIL FOTO</button>
+
+            <img id="preview" alt="Foto kehadiran">
+
+        </div>
+
+        <div id="hasilAbsen" hidden>
+
+            <h2>ABSENSI BERHASIL!</h2>
+
+            <p id="dataNama"></p>
+            <p id="dataNIK"></p>
+            <p id="dataWaktu"></p>
+
+            <h3>STATUS: HADIR</h3>
+
+        </div>
+
+        <p id="pesan"></p>
+
+    </div>
+
+    <footer>
+        WFH Attendance System © 2026
+    </footer>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
